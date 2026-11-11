@@ -14,7 +14,10 @@
 
 package service
 
-import "time"
+import (
+	"testing"
+	"time"
+)
 
 // SetNoSubscriberRetry shortens the egress and ingress no-subscriber retries for
 // a test, and returns a func that restores them.
@@ -22,4 +25,12 @@ func SetNoSubscriberRetry(timeout, interval time.Duration) func() {
 	prevTimeout, prevInterval := noSubscriberRetryTimeout, noSubscriberRetryInterval
 	noSubscriberRetryTimeout, noSubscriberRetryInterval = timeout, interval
 	return func() { noSubscriberRetryTimeout, noSubscriberRetryInterval = prevTimeout, prevInterval }
+}
+
+// SetRemoveParticipantAfterLookupHook makes RemoveParticipant call f between
+// the identity lookup and room.RemoveParticipant, until the test ends.
+func SetRemoveParticipantAfterLookupHook(t testing.TB, f func()) {
+	t.Helper()
+	removeParticipantAfterLookupHook.Store(&f)
+	t.Cleanup(func() { removeParticipantAfterLookupHook.Store(nil) })
 }
