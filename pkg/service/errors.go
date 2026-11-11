@@ -38,6 +38,7 @@ var (
 	ErrOperationFailed                  = psrpc.NewErrorf(psrpc.Internal, "operation cannot be completed")
 	ErrParticipantNotFound              = psrpc.NewErrorf(psrpc.NotFound, "participant does not exist")
 	ErrInvalidRevokeTokenTs             = psrpc.NewErrorf(psrpc.InvalidArgument, "revoke_token_ts must be within 60 seconds of current time")
+	ErrParticipantSessionReplaced       = psrpc.NewErrorf(psrpc.NotFound, "participant session replaced")
 	ErrRoomNotFound                     = psrpc.NewErrorf(psrpc.NotFound, "requested room does not exist")
 	ErrRoomLockFailed                   = psrpc.NewErrorf(psrpc.Internal, "could not lock room")
 	ErrRoomUnlockFailed                 = psrpc.NewErrorf(psrpc.Internal, "could not unlock room, lock token does not match")
