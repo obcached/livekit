@@ -508,6 +508,9 @@ func NewHTTPHandler(conf *config.Config, keyProvider auth.KeyProvider, tokenRevo
 		apiMiddlewares = append(apiMiddlewares, authMiddleware)
 		agentMiddlewares = append(agentMiddlewares, authMiddleware)
 	}
+	// outside the keyProvider branch: RoomService.RemoveParticipant reads the
+	// expected SID whether or not the auth middleware is installed
+	apiMiddlewares = append(apiMiddlewares, ExpectedSIDMiddleware{})
 
 	// after the body limiter, which bounds what the guard reads
 	apiMiddlewares = append(apiMiddlewares, newAPIDecodeGuard(conf.Limit.MaxAPIRequestBodySize))

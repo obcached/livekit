@@ -262,6 +262,14 @@ func (s *RoomService) RemoveParticipant(ctx context.Context, req *livekit.RoomPa
 		return nil, twirpAuthError(err)
 	}
 
+	if sid := expectedSIDFromRequest(ctx); sid != "" {
+		AppendLogFields(ctx, "expected_sid", sid)
+		if !validExpectedSID(sid) {
+			return nil, ErrInvalidExpectedSID
+		}
+		ctx = withExpectedSIDMetadata(ctx, sid)
+	}
+
 	notBefore := time.Now()
 	if req.RevokeTokenTs != 0 {
 		now := notBefore.Unix()
